@@ -1,0 +1,627 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "90be771ab09cce0e",
+        "type": "mqtt-broker",
+        "name": "MQTT",
+        "broker": "pi28",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "2e89d37bd51db617",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "6488d456d54c7fec",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#fcfcfd",
+            "primary": "#0d74ce",
+            "bgPage": "#f9f9fb",
+            "groupBg": "#ffffff",
+            "groupOutline": "#d9d9e0"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "4807777ab2d12d4d",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "2e89d37bd51db617",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "6488d456d54c7fec",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": 0,
+                "cols": 3
+            },
+            {
+                "name": "Tablet",
+                "px": 576,
+                "cols": 6
+            },
+            {
+                "name": "Small Desktop",
+                "px": 768,
+                "cols": 9
+            },
+            {
+                "name": "Desktop",
+                "px": 1024,
+                "cols": 12
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "c6b143eb9f0968c0",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "4807777ab2d12d4d",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": true,
+        "disabled": false,
+        "groupType": "default"
+    },
+    {
+        "id": "fbbf3ffdbd6f8dcb",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Open Gate",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "Hello",
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 100,
+        "wires": [
+            [
+                "13dff1a1bfff6f66"
+            ]
+        ]
+    },
+    {
+        "id": "13dff1a1bfff6f66",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "train/debut",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "90be771ab09cce0e",
+        "x": 390,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "333976e762e55995",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "walker/on",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "90be771ab09cce0e",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 200,
+        "y": 280,
+        "wires": [
+            [
+                "bb548f67fc436e1f"
+            ]
+        ]
+    },
+    {
+        "id": "6a0302c27d2cfdf8",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 540,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "3cf8f43c22156067",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Close Gate",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "Hello",
+        "payload": "",
+        "payloadType": "date",
+        "x": 220,
+        "y": 160,
+        "wires": [
+            [
+                "3427e8e49ef162c9"
+            ]
+        ]
+    },
+    {
+        "id": "3427e8e49ef162c9",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "train/fin",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "90be771ab09cce0e",
+        "x": 380,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "bb548f67fc436e1f",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "Le bouton piéton est appuyé",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 370,
+        "y": 280,
+        "wires": [
+            [
+                "6a0302c27d2cfdf8"
+            ]
+        ]
+    },
+    {
+        "id": "81f4b43043cbe85b",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Desactivate walker button",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "Hello",
+        "payload": "",
+        "payloadType": "date",
+        "x": 270,
+        "y": 340,
+        "wires": [
+            [
+                "d5387a27677e6c80"
+            ]
+        ]
+    },
+    {
+        "id": "d5387a27677e6c80",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "topic": "walker/off",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "90be771ab09cce0e",
+        "x": 480,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "de76a98ee95a4373",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "c6b143eb9f0968c0",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "name": "LIGHT",
+        "label": "text",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "Rouge",
+        "value": "light_color",
+        "valueType": "msg",
+        "x": 1410,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "a740b53583af9f54",
+        "type": "link in",
+        "z": "f6f2187d.f17ca8",
+        "name": "set_light_color",
+        "links": [],
+        "x": 925,
+        "y": 80,
+        "wires": [
+            [
+                "50ea1298a43c0c3a"
+            ]
+        ]
+    },
+    {
+        "id": "88b0b3488b44a823",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Mettre rouge",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "light_color",
+                "v": "red",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 190,
+        "y": 460,
+        "wires": [
+            [
+                "d199cdf84d00a211"
+            ]
+        ]
+    },
+    {
+        "id": "17d9cd7c095ba975",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Mettre jaune",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "light_color",
+                "v": "yellow",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 190,
+        "y": 500,
+        "wires": [
+            [
+                "93704dc52584dc92"
+            ]
+        ]
+    },
+    {
+        "id": "99b7a6fb94abf6e5",
+        "type": "inject",
+        "z": "f6f2187d.f17ca8",
+        "name": "Mettre vert",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "light_color",
+                "v": "green",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 180,
+        "y": 540,
+        "wires": [
+            [
+                "3c4a46d95fefacf8"
+            ]
+        ]
+    },
+    {
+        "id": "d199cdf84d00a211",
+        "type": "link call",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "links": [
+            "a740b53583af9f54"
+        ],
+        "linkType": "static",
+        "timeout": "30",
+        "x": 360,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "93704dc52584dc92",
+        "type": "link call",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "links": [
+            "a740b53583af9f54"
+        ],
+        "linkType": "static",
+        "timeout": "30",
+        "x": 360,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3c4a46d95fefacf8",
+        "type": "link call",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "links": [
+            "a740b53583af9f54"
+        ],
+        "linkType": "static",
+        "timeout": "30",
+        "x": 360,
+        "y": 540,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "50ea1298a43c0c3a",
+        "type": "switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 1020,
+        "y": 80,
+        "wires": [
+            [
+                "08e7dc4a1f1b8073",
+                "e550c7aae4bdb9c3",
+                "6b0da98eb22437e9"
+            ]
+        ]
+    },
+    {
+        "id": "08e7dc4a1f1b8073",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "red to 🔴",
+        "rules": [
+            {
+                "t": "set",
+                "p": "light_color",
+                "pt": "msg",
+                "to": "🔴",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1180,
+        "y": 40,
+        "wires": [
+            [
+                "de76a98ee95a4373"
+            ]
+        ]
+    },
+    {
+        "id": "e550c7aae4bdb9c3",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "yellow to 🟡",
+        "rules": [
+            {
+                "t": "set",
+                "p": "light_color",
+                "pt": "msg",
+                "to": "🟡",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1190,
+        "y": 80,
+        "wires": [
+            [
+                "de76a98ee95a4373"
+            ]
+        ]
+    },
+    {
+        "id": "6b0da98eb22437e9",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 1210,
+        "y": 120,
+        "wires": [
+            [
+                "de76a98ee95a4373"
+            ]
+        ]
+    },
+    {
+        "id": "30e3d0fa1e49d2e3",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.32.0"
+        }
+    }
+]
